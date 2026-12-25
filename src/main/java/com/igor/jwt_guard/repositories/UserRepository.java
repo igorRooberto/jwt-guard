@@ -1,6 +1,6 @@
 package com.igor.jwt_guard.repositories;
 
-import org.apache.catalina.User;
+import com.igor.jwt_guard.domain.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
