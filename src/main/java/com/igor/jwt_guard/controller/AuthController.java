@@ -1,8 +1,7 @@
 package com.igor.jwt_guard.controller;
 
-import com.igor.jwt_guard.domain.dto.user.request.UserRegisterRequestDTO;
+import com.igor.jwt_guard.domain.dto.auth.request.UserRegisterRequestDTO;
 import com.igor.jwt_guard.usecases.RegisterUserUseCase;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -11,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
 import java.net.URI;
 
 @RestController
