@@ -4,6 +4,7 @@ import com.igor.jwt_guard.exception.custom.ForbiddenException;
 import com.igor.jwt_guard.exception.custom.UnauthorizedException;
 import com.igor.jwt_guard.exception.response.ErrorMessage;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -14,6 +15,7 @@ import java.time.Instant;
 import java.util.List;
 
 @RestControllerAdvice
+@Order(1)
 public class SecurityHandler {
 
     @ExceptionHandler({UnauthorizedException.class, AuthenticationException.class})
