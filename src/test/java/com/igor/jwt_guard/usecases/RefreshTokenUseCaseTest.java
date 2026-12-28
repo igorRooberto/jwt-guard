@@ -1,9 +1,11 @@
 package com.igor.jwt_guard.usecases;
 
+import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.igor.jwt_guard.domain.dto.token.request.RefreshTokenRequest;
 import com.igor.jwt_guard.domain.dto.token.response.TokenPayload;
 import com.igor.jwt_guard.domain.dto.token.response.TokenResponse;
 import com.igor.jwt_guard.domain.enums.UserRole;
+import com.igor.jwt_guard.exception.custom.UnauthorizedException;
 import com.igor.jwt_guard.infrastructure.filter.JwtTokenService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -47,5 +49,23 @@ class RefreshTokenUseCaseTest {
         assertNotNull(tokenResponse);
         assertEquals(newAccessToken, tokenResponse.accessToken());
         assertEquals(newRefreshToken, tokenResponse.refreshToken());
+    }
+
+    @Test
+    @DisplayName("Should throw Unauthorized exception When Refresh Token is invalid")
+    void shouldThrowUnauthorizedExceptionWhenRefreshTokenIsInvalid(){
+        UnauthorizedException expected = new UnauthorizedException(
+                "Invalid or expired JWT token",
+                new JWTVerificationException("invalid token"));
+
+        when(jwtTokenService.validateRefreshToken(refreshTokenRequest.refreshToken()))
+                .thenThrow(expected);
+
+        // act
+        UnauthorizedException exception = assertThrows(UnauthorizedException.class,
+                () -> refreshTokenUseCase.execute(refreshTokenRequest));
+
+        // assert
+        assertSame(expected, exception);
     }
 }
