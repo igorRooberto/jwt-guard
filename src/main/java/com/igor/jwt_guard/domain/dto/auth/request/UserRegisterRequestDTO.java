@@ -1,4 +1,4 @@
-package com.igor.jwt_guard.domain.dto.user.request;
+package com.igor.jwt_guard.domain.dto.auth.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

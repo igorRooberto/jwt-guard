@@ -1,6 +1,6 @@
 package com.igor.jwt_guard.usecases;
 
-import com.igor.jwt_guard.domain.dto.user.request.UserRegisterRequestDTO;
+import com.igor.jwt_guard.domain.dto.auth.request.UserRegisterRequestDTO;
 import com.igor.jwt_guard.domain.entities.User;
 import com.igor.jwt_guard.domain.enums.UserRole;
 import com.igor.jwt_guard.exception.custom.ConflictException;

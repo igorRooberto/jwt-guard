@@ -39,9 +39,9 @@ public class JwtSecurityFilter extends OncePerRequestFilter {
                 return;
             }
 
-            filterChain.doFilter(request, response);
         }
 
+        filterChain.doFilter(request, response);
     }
 
     private Optional<String> recoverToken(HttpServletRequest request){
