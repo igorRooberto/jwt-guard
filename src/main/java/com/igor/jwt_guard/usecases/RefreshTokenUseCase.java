@@ -18,7 +18,7 @@ public class RefreshTokenUseCase {
         TokenPayload tokenPayload = jwtTokenService.validateRefreshToken(request.refreshToken());
 
         Long userId = Long.valueOf(tokenPayload.subject());
-        UserRole userRole = UserRole.valueOf(tokenPayload.userRole());
+        UserRole userRole = UserRole.valueOf(tokenPayload.userRole().replace("ROLE_", ""));
 
         String accessToken = jwtTokenService.generateAccessToken(userId, userRole);
         String refreshToken = jwtTokenService.generateRefreshToken(userId, userRole);
