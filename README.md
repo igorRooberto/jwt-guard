@@ -24,3 +24,11 @@
 * **Configuração externalizada via variáveis de ambiente** com suporte a template `.env.example`.
 
 **JWT Guard** é estruturado, confiável e oferece uma base sólida para proteger aplicações modernas e servir como módulo de segurança reutilizável em APIs REST.
+
+## Tecnologias utilizadas
+
+## Decisões Técnicas
+
+## Endpoints
+
+
