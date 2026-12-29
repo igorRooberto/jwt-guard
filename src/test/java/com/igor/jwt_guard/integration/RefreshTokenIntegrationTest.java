@@ -2,7 +2,7 @@ package com.igor.jwt_guard.integration;
 
 import com.igor.jwt_guard.domain.dto.auth.request.LoginRequestDTO;
 import com.igor.jwt_guard.domain.dto.auth.request.UserRegisterRequestDTO;
-import com.igor.jwt_guard.domain.dto.token.request.RefreshTokenRequest;
+import com.igor.jwt_guard.domain.dto.auth.request.RefreshTokenRequestDTO;
 import com.igor.jwt_guard.repositories.UserRepository;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.BeforeEach;
@@ -63,7 +63,7 @@ public class RefreshTokenIntegrationTest {
     @DisplayName("Should Return Tokens When Refresh Token Is valid")
     void shouldReturnTokensWhenRefreshTokenIsValid() throws Exception {
         //arrange
-        RefreshTokenRequest request = new RefreshTokenRequest(refreshToken);
+        RefreshTokenRequestDTO request = new RefreshTokenRequestDTO(refreshToken);
 
         //act
         mockMvc.perform(post("/api/v1/auth/refresh-token")
@@ -77,7 +77,7 @@ public class RefreshTokenIntegrationTest {
     @DisplayName("Should Return Unauthorized When Refresh Token Is Invalid")
     void shouldReturnUnauthorizedWhenRefreshTokenIsInvalid() throws Exception {
         //arrange
-        RefreshTokenRequest request = new RefreshTokenRequest("invalid-refresh-token");
+        RefreshTokenRequestDTO request = new RefreshTokenRequestDTO("invalid-refresh-token");
 
         //act
         mockMvc.perform(post("/api/v1/auth/refresh-token")

@@ -1,8 +1,8 @@
-package com.igor.jwt_guard.domain.dto.token.request;
+package com.igor.jwt_guard.domain.dto.auth.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record RefreshTokenRequest(
+public record RefreshTokenRequestDTO(
 
         @NotBlank(message = "The refresh token is required")
         String refreshToken

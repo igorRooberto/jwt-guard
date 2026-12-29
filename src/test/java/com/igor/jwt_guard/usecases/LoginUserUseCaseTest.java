@@ -1,11 +1,11 @@
 package com.igor.jwt_guard.usecases;
 
 import com.igor.jwt_guard.domain.dto.auth.request.LoginRequestDTO;
-import com.igor.jwt_guard.domain.dto.token.response.TokenResponse;
+import com.igor.jwt_guard.domain.dto.auth.response.TokenResponseDTO;
 import com.igor.jwt_guard.domain.entities.User;
 import com.igor.jwt_guard.domain.enums.UserRole;
 import com.igor.jwt_guard.exception.custom.UnauthorizedException;
-import com.igor.jwt_guard.infrastructure.filter.JwtTokenService;
+import com.igor.jwt_guard.infrastructure.jwt.JwtTokenService;
 import com.igor.jwt_guard.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -56,12 +56,12 @@ class LoginUserUseCaseTest {
         when(jwtTokenService.generateRefreshToken(userSaved.getId(), userSaved.getUserRole())).thenReturn("REFRESH-TOKEN");
 
         //act
-        TokenResponse tokenResponse = loginUserUseCase.execute(loginRequestDTO);
+        TokenResponseDTO tokenResponseDTO = loginUserUseCase.execute(loginRequestDTO);
 
         //assert
-        assertNotNull(tokenResponse);
-        assertEquals("ACCESS-TOKEN",tokenResponse.accessToken());
-        assertEquals("REFRESH-TOKEN",tokenResponse.refreshToken());
+        assertNotNull(tokenResponseDTO);
+        assertEquals("ACCESS-TOKEN", tokenResponseDTO.accessToken());
+        assertEquals("REFRESH-TOKEN", tokenResponseDTO.refreshToken());
     }
 
     @Test

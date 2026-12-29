@@ -1,12 +1,12 @@
 package com.igor.jwt_guard.usecases;
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.igor.jwt_guard.domain.dto.token.request.RefreshTokenRequest;
-import com.igor.jwt_guard.domain.dto.token.response.TokenPayload;
-import com.igor.jwt_guard.domain.dto.token.response.TokenResponse;
+import com.igor.jwt_guard.domain.dto.auth.request.RefreshTokenRequestDTO;
+import com.igor.jwt_guard.infrastructure.jwt.TokenPayload;
+import com.igor.jwt_guard.domain.dto.auth.response.TokenResponseDTO;
 import com.igor.jwt_guard.domain.enums.UserRole;
 import com.igor.jwt_guard.exception.custom.UnauthorizedException;
-import com.igor.jwt_guard.infrastructure.filter.JwtTokenService;
+import com.igor.jwt_guard.infrastructure.jwt.JwtTokenService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,14 +18,14 @@ class RefreshTokenUseCaseTest {
 
     private JwtTokenService jwtTokenService;
     private RefreshTokenUseCase refreshTokenUseCase;
-    private RefreshTokenRequest refreshTokenRequest;
+    private RefreshTokenRequestDTO refreshTokenRequestDTO;
 
     @BeforeEach
     void setUp() {
         jwtTokenService = mock(JwtTokenService.class);
         refreshTokenUseCase = new RefreshTokenUseCase(jwtTokenService);
 
-        refreshTokenRequest = new RefreshTokenRequest("REFRESH-TOKEN");
+        refreshTokenRequestDTO = new RefreshTokenRequestDTO("REFRESH-TOKEN");
     }
 
     @Test
@@ -38,17 +38,17 @@ class RefreshTokenUseCaseTest {
         Long userId = Long.valueOf(tokenPayload.subject());
         UserRole userRole = UserRole.valueOf(tokenPayload.userRole());
 
-        when(jwtTokenService.validateRefreshToken(refreshTokenRequest.refreshToken())).thenReturn(tokenPayload);
+        when(jwtTokenService.validateRefreshToken(refreshTokenRequestDTO.refreshToken())).thenReturn(tokenPayload);
         when(jwtTokenService.generateAccessToken(userId, userRole)).thenReturn(newAccessToken);
         when(jwtTokenService.generateRefreshToken(userId, userRole)).thenReturn(newRefreshToken);
 
         //act
-        TokenResponse tokenResponse = refreshTokenUseCase.execute(refreshTokenRequest);
+        TokenResponseDTO tokenResponseDTO = refreshTokenUseCase.execute(refreshTokenRequestDTO);
 
         //assert
-        assertNotNull(tokenResponse);
-        assertEquals(newAccessToken, tokenResponse.accessToken());
-        assertEquals(newRefreshToken, tokenResponse.refreshToken());
+        assertNotNull(tokenResponseDTO);
+        assertEquals(newAccessToken, tokenResponseDTO.accessToken());
+        assertEquals(newRefreshToken, tokenResponseDTO.refreshToken());
     }
 
     @Test
@@ -58,12 +58,12 @@ class RefreshTokenUseCaseTest {
                 "Invalid or expired JWT token",
                 new JWTVerificationException("invalid token"));
 
-        when(jwtTokenService.validateRefreshToken(refreshTokenRequest.refreshToken()))
+        when(jwtTokenService.validateRefreshToken(refreshTokenRequestDTO.refreshToken()))
                 .thenThrow(expected);
 
         // act
         UnauthorizedException exception = assertThrows(UnauthorizedException.class,
-                () -> refreshTokenUseCase.execute(refreshTokenRequest));
+                () -> refreshTokenUseCase.execute(refreshTokenRequestDTO));
 
         // assert
         assertSame(expected, exception);

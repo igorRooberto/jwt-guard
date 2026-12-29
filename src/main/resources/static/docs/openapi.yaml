@@ -1,0 +1,40 @@
+openapi: 4.2.1
+info:
+  title: JWT Guard API
+  version: 1.0.0
+  description: Authentication and authorization service with JWT access and refresh tokens
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+tags:
+  - name: Authentication
+    description: Endpoints for user registration, login, and token refresh
+
+paths:
+  /api/v1/auth/register:
+    $ref: './paths/auth.yaml#/register'
+  /api/v1/auth/login:
+    $ref: './paths/auth.yaml#/login'
+  /api/v1/auth/refresh-token:
+    $ref: './paths/auth.yaml#/refreshToken'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    UserRegisterRequestDTO:
+      $ref: './schemas/auth.yaml#/UserRegisterRequestDTO'
+    LoginRequestDTO:
+      $ref: './schemas/auth.yaml#/LoginRequestDTO'
+    RefreshTokenRequestDTO:
+      $ref: './schemas/auth.yaml#/RefreshTokenRequestDTO'
+    TokenResponseDTO:
+      $ref: './schemas/auth.yaml#/TokenResponseDTO'
+    ErrorMessage:
+      $ref: './schemas/error.yaml#/ErrorMessage'

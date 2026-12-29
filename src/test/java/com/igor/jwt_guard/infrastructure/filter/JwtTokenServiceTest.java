@@ -1,7 +1,8 @@
 package com.igor.jwt_guard.infrastructure.filter;
 
-import com.igor.jwt_guard.domain.dto.token.response.TokenPayload;
+import com.igor.jwt_guard.infrastructure.jwt.TokenPayload;
 import com.igor.jwt_guard.domain.enums.UserRole;
+import com.igor.jwt_guard.infrastructure.jwt.JwtTokenService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

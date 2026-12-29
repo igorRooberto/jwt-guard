@@ -1,10 +1,10 @@
 package com.igor.jwt_guard.usecases;
 
 import com.igor.jwt_guard.domain.dto.auth.request.LoginRequestDTO;
-import com.igor.jwt_guard.domain.dto.token.response.TokenResponse;
+import com.igor.jwt_guard.domain.dto.auth.response.TokenResponseDTO;
 import com.igor.jwt_guard.domain.entities.User;
 import com.igor.jwt_guard.exception.custom.UnauthorizedException;
-import com.igor.jwt_guard.infrastructure.filter.JwtTokenService;
+import com.igor.jwt_guard.infrastructure.jwt.JwtTokenService;
 import com.igor.jwt_guard.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,7 +19,7 @@ public class LoginUserUseCase {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenService jwtTokenService;
 
-    public TokenResponse execute(LoginRequestDTO requestDTO){
+    public TokenResponseDTO execute(LoginRequestDTO requestDTO){
 
         String cleanEmail = requestDTO.email().trim().toLowerCase(Locale.ROOT);
 
@@ -33,6 +33,6 @@ public class LoginUserUseCase {
         String accessToken = jwtTokenService.generateAccessToken(user.getId(), user.getUserRole());
         String refreshToken = jwtTokenService.generateRefreshToken(user.getId(), user.getUserRole());
 
-        return new TokenResponse(accessToken, refreshToken);
+        return new TokenResponseDTO(accessToken, refreshToken);
     }
 }

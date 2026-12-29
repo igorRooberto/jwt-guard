@@ -1,6 +1,6 @@
 package com.igor.jwt_guard.infrastructure.config;
 
-import com.igor.jwt_guard.infrastructure.filter.JwtSecurityFilter;
+import com.igor.jwt_guard.infrastructure.filter.SecurityFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,7 +24,7 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-    private final JwtSecurityFilter jwtSecurityFilter;
+    private final SecurityFilter jwtSecurityFilter;
     private final HandlerExceptionResolver handlerExceptionResolver;
 
     @Bean
@@ -37,6 +37,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/docs/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
