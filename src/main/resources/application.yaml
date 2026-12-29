@@ -1,3 +1,9 @@
 spring:
   application:
     name: jwt-guard
+
+  springdoc:
+    api-docs:
+      enabled: false
+    swagger-ui:
+      url: /docs/openapi.yaml

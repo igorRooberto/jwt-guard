@@ -1,0 +1,30 @@
+ErrorMessage:
+  type: object
+  properties:
+    timestamp:
+      type: string
+      format: date-time
+      example: 2026-12-29T14:22:00Z
+    status:
+      type: integer
+      example: 400
+    error:
+      type: string
+      example: BAD_REQUEST
+    message:
+      type: string
+      example: Validation failed for one or more fields
+    pathURI:
+      type: string
+      example: /api/v1/auth/login
+    details:
+      type: array
+      items:
+        type: object
+        properties:
+          field:
+            type: string
+            example: email
+          message:
+            type: string
+            example: Invalid email format

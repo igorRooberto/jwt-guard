@@ -1,0 +1,52 @@
+UserRegisterRequestDTO:
+  type: object
+  required:
+    - name
+    - email
+    - password
+  properties:
+    name:
+      type: string
+      example: Igor Ribeiro
+    email:
+      type: string
+      format: email
+      example: igor@example.com
+    password:
+      type: string
+      format: password
+      example: StrongP@ss123
+
+LoginRequestDTO:
+  type: object
+  required:
+    - email
+    - password
+  properties:
+    email:
+      type: string
+      format: email
+      example: igor@example.com
+    password:
+      type: string
+      format: password
+      example: StrongP@ss123
+
+RefreshTokenRequestDTO:
+  type: object
+  required:
+    - refreshToken
+  properties:
+    refreshToken:
+      type: string
+      example: d9b2d63d-a233-4123-847a-7c35d3b5f8a1
+
+TokenResponseDTO:
+  type: object
+  properties:
+    accessToken:
+      type: string
+      example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+    refreshToken:
+      type: string
+      example: d9b2d63d-a233-4123-847a-7c35d3b5f8a1
