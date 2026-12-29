@@ -1,7 +1,8 @@
 package com.igor.jwt_guard.infrastructure.filter;
 
-import com.igor.jwt_guard.domain.dto.token.response.TokenPayload;
+import com.igor.jwt_guard.infrastructure.jwt.TokenPayload;
 import com.igor.jwt_guard.exception.custom.UnauthorizedException;
+import com.igor.jwt_guard.infrastructure.jwt.JwtTokenService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -9,7 +10,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -21,7 +21,7 @@ import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
-public class JwtSecurityFilter extends OncePerRequestFilter {
+public class SecurityFilter extends OncePerRequestFilter {
 
     private final JwtTokenService jwtTokenService;
     private final HandlerExceptionResolver handlerExceptionResolver;

@@ -2,8 +2,8 @@ package com.igor.jwt_guard.controller;
 
 import com.igor.jwt_guard.domain.dto.auth.request.LoginRequestDTO;
 import com.igor.jwt_guard.domain.dto.auth.request.UserRegisterRequestDTO;
-import com.igor.jwt_guard.domain.dto.token.request.RefreshTokenRequest;
-import com.igor.jwt_guard.domain.dto.token.response.TokenResponse;
+import com.igor.jwt_guard.domain.dto.auth.request.RefreshTokenRequestDTO;
+import com.igor.jwt_guard.domain.dto.auth.response.TokenResponseDTO;
 import com.igor.jwt_guard.usecases.LoginUserUseCase;
 import com.igor.jwt_guard.usecases.RefreshTokenUseCase;
 import com.igor.jwt_guard.usecases.RegisterUserUseCase;
@@ -41,16 +41,16 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<TokenResponse> login(@RequestBody @Valid LoginRequestDTO loginRequestDTO){
-        TokenResponse tokenResponse = loginUserUseCase.execute(loginRequestDTO);
+    public ResponseEntity<TokenResponseDTO> login(@RequestBody @Valid LoginRequestDTO loginRequestDTO){
+        TokenResponseDTO tokenResponseDTO = loginUserUseCase.execute(loginRequestDTO);
 
-        return ResponseEntity.ok(tokenResponse);
+        return ResponseEntity.ok(tokenResponseDTO);
     }
 
     @PostMapping("/refresh-token")
-    public ResponseEntity<TokenResponse> refreshToken(@RequestBody @Valid RefreshTokenRequest request){
-        TokenResponse tokenResponse = refreshTokenUseCase.execute(request);
+    public ResponseEntity<TokenResponseDTO> refreshToken(@RequestBody @Valid RefreshTokenRequestDTO request){
+        TokenResponseDTO tokenResponseDTO = refreshTokenUseCase.execute(request);
 
-        return ResponseEntity.ok(tokenResponse);
+        return ResponseEntity.ok(tokenResponseDTO);
     }
 }

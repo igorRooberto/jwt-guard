@@ -3,7 +3,7 @@ package com.igor.jwt_guard.exception.handler;
 import com.igor.jwt_guard.exception.custom.ForbiddenException;
 import com.igor.jwt_guard.exception.custom.UnauthorizedException;
 import com.igor.jwt_guard.infrastructure.config.SecurityConfig;
-import com.igor.jwt_guard.infrastructure.filter.JwtSecurityFilter;
+import com.igor.jwt_guard.infrastructure.filter.SecurityFilter;
 import jakarta.servlet.FilterChain;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -55,7 +55,7 @@ class SecurityHandlerTest {
     private WebApplicationContext context;
 
     @MockitoBean
-    private JwtSecurityFilter jwtSecurityFilter;
+    private SecurityFilter jwtSecurityFilter;
 
     private MockMvc mockMvc;
 
