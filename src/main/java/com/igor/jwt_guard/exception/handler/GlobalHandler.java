@@ -11,6 +11,7 @@ import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.Instant;
@@ -21,8 +22,8 @@ import java.util.List;
 @Order(4)
 public class GlobalHandler {
 
-    @ExceptionHandler(NoResourceFoundException.class)
-    public ResponseEntity<ErrorMessage> handleNoResourceNotFound(NoResourceFoundException ex, HttpServletRequest request){
+    @ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})
+    public ResponseEntity<ErrorMessage> handleNoResourceNotFound(Exception ex, HttpServletRequest request){
         ErrorMessage errorMessage = ErrorMessage.builder()
                 .timestamp(Instant.now())
                 .status(404)
