@@ -25,12 +25,28 @@ register:
           application/json:
             schema:
               $ref: '../schemas/error.yaml#/ErrorMessage'
+            example:
+              timestamp: '2026-12-29T14:22:00Z'
+              status: 400
+              error: BAD_REQUEST
+              message: 'Validation failed for one or more fields'
+              pathURI: /api/v1/auth/register
+              details:
+                - field: email
+                  message: 'Invalid email format'
       '409':
         description: Email or user already registered
         content:
           application/json:
             schema:
               $ref: '../schemas/error.yaml#/ErrorMessage'
+            example:
+              timestamp: '2026-12-29T14:22:00Z'
+              status: 409
+              error: CONFLICT
+              message: 'Email already registered'
+              pathURI: /api/v1/auth/register
+              details: []
 
 login:
   post:
@@ -57,12 +73,28 @@ login:
           application/json:
             schema:
               $ref: '../schemas/error.yaml#/ErrorMessage'
+            example:
+              timestamp: '2026-12-29T14:22:00Z'
+              status: 400
+              error: BAD_REQUEST
+              message: 'Validation failed for one or more fields'
+              pathURI: /api/v1/auth/login
+              details:
+                - field: email
+                  message: 'Invalid email format'
       '401':
         description: Invalid credentials
         content:
           application/json:
             schema:
               $ref: '../schemas/error.yaml#/ErrorMessage'
+            example:
+              timestamp: '2026-12-29T14:22:00Z'
+              status: 401
+              error: UNAUTHORIZED
+              message: 'Invalid email or password'
+              pathURI: /api/v1/auth/login
+              details: []
 
 refreshToken:
   post:
@@ -89,9 +121,25 @@ refreshToken:
           application/json:
             schema:
               $ref: '../schemas/error.yaml#/ErrorMessage'
+            example:
+              timestamp: '2026-12-29T14:22:00Z'
+              status: 400
+              error: BAD_REQUEST
+              message: 'Validation failed for one or more fields'
+              pathURI: /api/v1/auth/refresh-token
+              details:
+                - field: refreshToken
+                  message: 'Refresh token is required'
       '401':
         description: Invalid, expired, or revoked refresh token
         content:
           application/json:
             schema:
               $ref: '../schemas/error.yaml#/ErrorMessage'
+            example:
+              timestamp: '2026-12-29T14:22:00Z'
+              status: 401
+              error: UNAUTHORIZED
+              message: 'Invalid, expired, or revoked refresh token'
+              pathURI: /api/v1/auth/refresh-token
+              details: []

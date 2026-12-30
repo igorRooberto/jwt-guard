@@ -2,8 +2,25 @@ spring:
   application:
     name: jwt-guard
 
-  springdoc:
-    api-docs:
-      enabled: false
-    swagger-ui:
-      url: /docs/openapi.yaml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  security:
+    access:
+      token:
+        key: ${ACCESS_TOKEN_KEY}
+    refresh:
+      token:
+        key: ${REFRESH_TOKEN_KEY}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    url: /docs/openapi.yaml
