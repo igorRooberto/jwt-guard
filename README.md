@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-21-orange" />
-  <img src="https://img.shields.io/badge/Spring_Boot-3.x-6DB33F" />
+  <img src="https://img.shields.io/badge/Spring_Boot-4.x-6DB33F" />
   <img src="https://img.shields.io/badge/Spring_Security-6DB33F" />
   <img src="https://img.shields.io/badge/Maven-Build-C71A36" />
   <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-orange" />
