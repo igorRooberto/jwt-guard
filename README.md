@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Spring_Boot-4.x-6DB33F" />
   <img src="https://img.shields.io/badge/Spring_Security-6DB33F" />
   <img src="https://img.shields.io/badge/Maven-Build-C71A36" />
-  <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-orange" />
+  <img src="https://img.shields.io/badge/Status-Evolução_Contínua-blue" />
 </p>
 
 </div>
