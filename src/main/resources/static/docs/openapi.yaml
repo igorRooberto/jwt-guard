@@ -1,4 +1,4 @@
-openapi: 4.2.1
+openapi: 3.2.1
 info:
   title: JWT Guard API
   version: 1.0.0

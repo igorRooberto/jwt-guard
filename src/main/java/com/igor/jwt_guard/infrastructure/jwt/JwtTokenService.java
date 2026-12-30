@@ -21,8 +21,8 @@ public class JwtTokenService {
     private final String refreshTokenKey;
 
     public JwtTokenService(
-            @Value("${security.access.token.key}") String accessTokenKey,
-            @Value("${security.refresh.token.key}") String refreshTokenKey) {
+            @Value("${spring.security.access.token.key}") String accessTokenKey,
+            @Value("${spring.security.refresh.token.key}") String refreshTokenKey) {
         this.accessTokenKey = accessTokenKey;
         this.refreshTokenKey = refreshTokenKey;
     }
