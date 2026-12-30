@@ -25,55 +25,5 @@
 
 **JWT Guard** é estruturado, confiável e oferece uma base sólida para proteger aplicações modernas e servir como módulo de segurança reutilizável em APIs REST.
 
-## Tecnologias utilizadas
-
-| Área | Tecnologias |
-|---|---|
-| Linguagem e framework | Java 21, Spring Boot 4 |
-| Segurança | Spring Security, java-jwt, BCrypt |
-| Persistência | PostgreSQL, Spring Data JPA, Flyway |
-| Documentação | OpenAPI, Swagger UI |
-| Infraestrutura | Docker, Docker Compose, Maven |
-
-## Como executar
-
-Pré-requisito: Docker instalado e em execução.
-
-```bash
-git clone https://github.com/igorRooberto/jwt-guard.git
-cd jwt-guard
-cp .env.example .env   # preencha as chaves e a senha
-docker compose up --build
-```
-
-- API: http://localhost:8080
-- Swagger UI: http://localhost:8080/swagger-ui/index.html
-
-## Endpoints
-
-| Método | Rota | Descrição | Sucesso | Erros |
-|---|---|---|---|---|
-| POST | `/api/v1/auth/register` | Cadastra um usuário | 201 | 400, 409 |
-| POST | `/api/v1/auth/login` | Autentica e retorna os tokens | 200 | 400, 401 |
-| POST | `/api/v1/auth/refresh-token` | Gera um novo par de tokens | 200 | 400, 401 |
-
-## Decisões técnicas
-
-### Por que UseCases?
-Separei cada ação (cadastrar, logar e renovar o token) em um UseCase próprio, em vez de juntar tudo em um único service. Assim cada classe tem uma responsabilidade, o controller só recebe a requisição e devolve a resposta, e consigo testar cada regra isoladamente.
-
-### Por que JWT com access e refresh token?
-Usei JWT para não precisar guardar sessão no servidor. O access token dura pouco, o que reduz o estrago se ele vazar, e o refresh token me permite renová-lo sem pedir a senha de novo. Assinei cada um com uma chave diferente para que um não seja aceito no lugar do outro.
-
-### Por que BCrypt?
-Não quero senha em texto puro no banco. O BCrypt gera um hash com salt e é lento de propósito, o que dificulta ataques de força bruta.
-
-### Por que PostgreSQL e Flyway?
-Escolhi o PostgreSQL por ser um banco relacional robusto e gratuito. Com o Flyway, versiono as mudanças do banco junto com o código.
-
-### Por que Docker multistage?
-Quis que qualquer pessoa rodasse o projeto sem instalar Java ou Postgres. No multistage, a imagem final leva só o JRE e o `.jar`.
-
-### Por que o OpenAPI em YAML?
-Preferi não encher os controllers de anotações. A documentação fica separada e o código, mais limpo.
-
+## Licença
+Este projeto está sob a licença [MIT](LICENSE).
