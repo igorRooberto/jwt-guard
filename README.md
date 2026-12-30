@@ -18,7 +18,7 @@
 
 * **Autenticação *stateless* com par de tokens** (*Access Token* de curta duração e *Refresh Token* com chaves secretas independentes).
 * **Filtro de segurança customizado** (`OncePerRequestFilter`) para validação criptográfica e injeção de contexto do usuário.
-* **Controle de acesso baseado em papéis (RBAC)** com suporte nativo a **hierarquia de *roles*** (`RoleHierarchy`) e segurança em nível de método (`@PreAuthorize`).
+* **Controle de acesso baseado em papéis (RBAC)** com suporte nativo a **hierarquia de *roles*** (`RoleHierarchy`).
 * **Criptografia segura de senhas** utilizando `BCryptPasswordEncoder`.
 * **Tratamento global e padronizado de exceções** (`401 Unauthorized` e `403 Forbidden`) integrado ao ciclo de filtros do Spring Security.
 * **Configuração externalizada via variáveis de ambiente** com suporte a template `.env.example`.
