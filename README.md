@@ -25,6 +25,8 @@
 
 **JWT Guard** é estruturado, confiável e oferece uma base sólida para proteger aplicações modernas e servir como módulo de segurança reutilizável em APIs REST.
 
+## Decisões Técnicas
+
 ## Tecnologias
 
 ## Como Executar
@@ -32,8 +34,6 @@
 ## Endpoints
 
 ## Exemplos de uso
-
-## Decisões Técnicas
 
 ## Licença
 Este projeto está sob a licença [MIT](LICENSE).
