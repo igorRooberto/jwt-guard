@@ -58,7 +58,7 @@ A documentação fica separada dos controladores, o que mantém o código livre 
  
 ## 🚀 Como Executar
  
-> [!IMPORTANT]
+> [!IMPORTANTE]
 > É necessário ter o Docker instalado e em execução.
  
 ```bash
