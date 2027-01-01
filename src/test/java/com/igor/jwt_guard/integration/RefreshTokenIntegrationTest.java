@@ -1,5 +1,6 @@
 package com.igor.jwt_guard.integration;
 
+import com.igor.jwt_guard.TestcontainersConfiguration;
 import com.igor.jwt_guard.domain.dto.auth.request.LoginRequestDTO;
 import com.igor.jwt_guard.domain.dto.auth.request.UserRegisterRequestDTO;
 import com.igor.jwt_guard.domain.dto.auth.request.RefreshTokenRequestDTO;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -22,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(TestcontainersConfiguration.class)
 public class RefreshTokenIntegrationTest {
 
     @Autowired
