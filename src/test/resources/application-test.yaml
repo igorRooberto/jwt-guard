@@ -9,6 +9,8 @@ spring:
     access:
       token:
         key: test-only-access-key-0123456789abcdef
+        expiration: 15m
     refresh:
       token:
         key: test-only-refresh-key-0123456789abcdef
+        expiration: 7d

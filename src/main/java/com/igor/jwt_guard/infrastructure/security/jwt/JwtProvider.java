@@ -9,6 +9,8 @@ import com.igor.jwt_guard.domain.enums.UserRole;
 import com.igor.jwt_guard.api.exception.custom.UnauthorizedException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
@@ -19,20 +21,26 @@ public class JwtProvider {
 
     private final String accessTokenKey;
     private final String refreshTokenKey;
+    private final Duration expiresAtAccessToken;
+    private final Duration expiresAtRefreshToken;
 
     public JwtProvider(
             @Value("${spring.security.access.token.key}") String accessTokenKey,
-            @Value("${spring.security.refresh.token.key}") String refreshTokenKey) {
+            @Value("${spring.security.refresh.token.key}") String refreshTokenKey,
+            @Value("${spring.security.access.token.expiration}") Duration expiresAtAccessToken,
+            @Value("${spring.security.refresh.token.expiration}") Duration expiresAtRefreshToken) {
         this.accessTokenKey = accessTokenKey;
         this.refreshTokenKey = refreshTokenKey;
+        this.expiresAtAccessToken = expiresAtAccessToken;
+        this.expiresAtRefreshToken = expiresAtRefreshToken;
     }
 
     public String generateAccessToken(Long userId, UserRole userRole){
-        return createToken(userId, userRole, accessTokenKey, Instant.now().plus(15, ChronoUnit.MINUTES));
+        return createToken(userId, userRole, accessTokenKey, Instant.now().plus(expiresAtAccessToken));
     }
 
     public String generateRefreshToken(Long userId, UserRole userRole){
-        return createToken(userId, userRole, refreshTokenKey, Instant.now().plus(7, ChronoUnit.DAYS));
+        return createToken(userId, userRole, refreshTokenKey, Instant.now().plus(expiresAtRefreshToken));
     }
 
     public TokenPayload validateAccessToken(String accessToken){
