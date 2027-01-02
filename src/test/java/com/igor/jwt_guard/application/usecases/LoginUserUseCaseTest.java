@@ -1,41 +1,34 @@
 package com.igor.jwt_guard.application.usecases;
 
-import com.igor.jwt_guard.application.usecases.LoginUserUseCase;
 import com.igor.jwt_guard.api.dto.auth.request.LoginRequestDTO;
 import com.igor.jwt_guard.api.dto.auth.response.TokenResponseDTO;
 import com.igor.jwt_guard.domain.entities.User;
 import com.igor.jwt_guard.domain.enums.UserRole;
 import com.igor.jwt_guard.api.exception.custom.UnauthorizedException;
-import com.igor.jwt_guard.infrastructure.security.jwt.JwtProvider;
 import com.igor.jwt_guard.infrastructure.persistence.repositories.UserRepository;
+import com.igor.jwt_guard.infrastructure.security.jwt.TokenManager;
+import com.igor.jwt_guard.infrastructure.security.jwt.TokenPair;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.util.Locale;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class LoginUserUseCaseTest {
 
-    private UserRepository userRepository;
-    private JwtProvider jwtProvider;
-    private PasswordEncoder passwordEncoder;
-    private LoginUserUseCase loginUserUseCase;
+    private UserRepository userRepository = mock(UserRepository.class);;
+    private TokenManager tokenManager = mock(TokenManager.class);
+    private PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+    private LoginUserUseCase loginUserUseCase = new LoginUserUseCase(userRepository, passwordEncoder, tokenManager);;
+
     private LoginRequestDTO loginRequestDTO;
 
     @BeforeEach
     void setUp() {
-        userRepository = mock(UserRepository.class);
-        jwtProvider = mock(JwtProvider.class);
-        passwordEncoder = mock(PasswordEncoder.class);
-
-        loginUserUseCase = new LoginUserUseCase(userRepository, passwordEncoder, jwtProvider);
-
         loginRequestDTO = new LoginRequestDTO("Igor@gmail.com", "Igor12345@");
     }
 
@@ -51,18 +44,19 @@ class LoginUserUseCaseTest {
                 .userRole(UserRole.USER)
                 .build();
 
+        TokenPair tokenPair = new TokenPair("access-token", "refresh-token");
+
         when(userRepository.findByEmail(cleanEmail)).thenReturn(Optional.of(userSaved));
         when(passwordEncoder.matches(loginRequestDTO.password(), userSaved.getPassword())).thenReturn(true);
-        when(jwtProvider.generateAccessToken(userSaved.getId(), userSaved.getUserRole())).thenReturn("ACCESS-TOKEN");
-        when(jwtProvider.generateRefreshToken(userSaved.getId(), userSaved.getUserRole())).thenReturn("REFRESH-TOKEN");
+        when(tokenManager.issueTokens(userSaved)).thenReturn(tokenPair);
 
         //act
         TokenResponseDTO tokenResponseDTO = loginUserUseCase.execute(loginRequestDTO);
 
         //assert
         assertNotNull(tokenResponseDTO);
-        assertEquals("ACCESS-TOKEN", tokenResponseDTO.accessToken());
-        assertEquals("REFRESH-TOKEN", tokenResponseDTO.refreshToken());
+        assertEquals("access-token", tokenResponseDTO.accessToken());
+        assertEquals("refresh-token", tokenResponseDTO.refreshToken());
     }
 
     @Test

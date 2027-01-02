@@ -3,6 +3,7 @@ package com.igor.jwt_guard.api.integration;
 import com.igor.jwt_guard.TestcontainersConfiguration;
 import com.igor.jwt_guard.api.dto.auth.request.LoginRequestDTO;
 import com.igor.jwt_guard.api.dto.auth.request.UserRegisterRequestDTO;
+import com.igor.jwt_guard.infrastructure.persistence.repositories.RefreshTokenRepository;
 import com.igor.jwt_guard.infrastructure.persistence.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -37,8 +38,12 @@ public class LoginIntegrationTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private RefreshTokenRepository refreshTokenRepository;
+
     @BeforeEach
     void cleanDatabase() throws Exception {
+        refreshTokenRepository.deleteAll();
         userRepository.deleteAll();
 
         UserRegisterRequestDTO user = new UserRegisterRequestDTO(

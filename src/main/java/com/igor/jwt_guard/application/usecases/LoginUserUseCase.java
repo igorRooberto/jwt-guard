@@ -4,8 +4,9 @@ import com.igor.jwt_guard.api.dto.auth.request.LoginRequestDTO;
 import com.igor.jwt_guard.api.dto.auth.response.TokenResponseDTO;
 import com.igor.jwt_guard.domain.entities.User;
 import com.igor.jwt_guard.api.exception.custom.UnauthorizedException;
-import com.igor.jwt_guard.infrastructure.security.jwt.JwtProvider;
 import com.igor.jwt_guard.infrastructure.persistence.repositories.UserRepository;
+import com.igor.jwt_guard.infrastructure.security.jwt.TokenManager;
+import com.igor.jwt_guard.infrastructure.security.jwt.TokenPair;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ public class LoginUserUseCase {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final JwtProvider jwtProvider;
+    private final TokenManager tokenManager;
 
     public TokenResponseDTO execute(LoginRequestDTO requestDTO){
 
@@ -30,9 +31,8 @@ public class LoginUserUseCase {
             throw new UnauthorizedException("Invalid email or password");
         }
 
-        String accessToken = jwtProvider.generateAccessToken(user.getId(), user.getUserRole());
-        String refreshToken = jwtProvider.generateRefreshToken(user.getId(), user.getUserRole());
+        TokenPair tokenPair = tokenManager.issueTokens(user);
 
-        return new TokenResponseDTO(accessToken, refreshToken);
+        return new TokenResponseDTO(tokenPair.accessToken(), tokenPair.refreshToken());
     }
 }
