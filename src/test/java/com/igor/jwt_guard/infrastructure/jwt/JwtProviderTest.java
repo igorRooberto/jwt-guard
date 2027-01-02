@@ -7,6 +7,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class JwtProviderTest {
@@ -17,7 +20,10 @@ class JwtProviderTest {
     void setUp() {
         jwtProvider = new JwtProvider(
                 "accessTokenKey",
-                "refreshTokenKey");
+                "refreshTokenKey",
+                Duration.of(15, ChronoUnit.MINUTES),
+                Duration.ofDays(7)
+                );
     }
 
     @Test

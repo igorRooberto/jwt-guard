@@ -15,9 +15,11 @@ spring:
     access:
       token:
         key: ${ACCESS_TOKEN_KEY}
+        expiration: 15m
     refresh:
       token:
         key: ${REFRESH_TOKEN_KEY}
+        expiration: 7d
 
 springdoc:
   api-docs:
